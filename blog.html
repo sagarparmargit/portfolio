@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Parmar | Blog</title>
+    <meta name="description" content="Blog page for sharing ideas, WordPress knowledge, backend engineering insights, and practical development guides.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #F4EFE6;
+            --color-surface: #EBE5D9;
+            --color-primary: #1B2A4A;
+            --color-accent: #FF5F1F;
+            --color-text: #1B2A4A;
+            --color-text-muted: #5A6478;
+            --color-white: #FFFFFF;
+            --color-border: rgba(27, 42, 74, 0.1);
+            --font-primary: 'SF Pro Display', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --fs-xs: 0.75rem;
+            --fs-sm: 0.875rem;
+            --fs-base: 1rem;
+            --fs-lg: 1.125rem;
+            --fs-xl: 1.25rem;
+            --fs-2xl: 1.5rem;
+            --fs-3xl: 2rem;
+            --fs-4xl: 2.5rem;
+            --fs-5xl: clamp(2.2rem, 5vw, 3.75rem);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --section-spacing: clamp(3rem, 8vw, 6rem);
+            --container-padding: clamp(1.5rem, 6vw, 6rem);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background-color: rgba(244, 239, 230, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-container {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: var(--fs-xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            font-size: var(--fs-sm);
+            color: var(--color-text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .hero {
+            padding: calc(var(--section-spacing) - 0.5rem) 0 var(--section-spacing);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            margin-bottom: var(--spacing-sm);
+            padding: 0.4rem 0.9rem;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-accent);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .hero h1 {
+            font-size: var(--fs-5xl);
+            line-height: 1.1;
+            max-width: 760px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .hero p {
+            max-width: 780px;
+            color: var(--color-text-muted);
+            font-size: var(--fs-lg);
+        }
+
+        .featured-post {
+            margin-top: var(--spacing-xl);
+            background: linear-gradient(135deg, rgba(27, 42, 74, 0.96), rgba(27, 42, 74, 0.85));
+            color: var(--color-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .featured-post:hover {
+            transform: translateY(-4px);
+        }
+
+        .featured-label {
+            display: inline-flex;
+            margin-bottom: 0.8rem;
+            font-size: var(--fs-xs);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffb08d;
+        }
+
+        .featured-post h2 {
+            font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .featured-post p {
+            color: rgba(255, 255, 255, 0.86);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .featured-post .post-meta {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .featured-post .pill {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: var(--color-white);
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-size: var(--fs-xs);
+            color: var(--color-text-muted);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--color-border);
+            background-color: rgba(27, 42, 74, 0.05);
+            color: var(--color-primary);
+            border-radius: var(--radius-full);
+            padding: 0.3rem 0.75rem;
+            font-size: var(--fs-xs);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background-color: rgba(255, 255, 255, 0.45);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 95, 31, 0.5);
+        }
+
+        .post-card h3 {
+            margin: 0.8rem 0;
+            font-size: var(--fs-xl);
+            line-height: 1.3;
+        }
+
+        .post-card p {
+            color: var(--color-text-muted);
+            font-size: var(--fs-sm);
+            margin-bottom: 1.1rem;
+        }
+
+        .post-link {
+            color: var(--color-accent);
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .section-title {
+            font-size: var(--fs-3xl);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-subtitle {
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .share-box {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-surface);
+            padding: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .share-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: 0.35rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background-color: var(--color-white);
+            padding: 0.75rem;
+            font-size: var(--fs-base);
+            color: var(--color-text);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .full-span {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            margin-top: 0.3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: var(--radius-full);
+            padding: 0.75rem 1.5rem;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .load-more-wrap {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .blog-reader {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: var(--color-bg);
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity var(--transition-base), visibility var(--transition-base);
+        }
+
+        .blog-reader.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .blog-reader-inner {
+            width: min(940px, 100%);
+            margin: 0 auto;
+            padding: 2.5rem var(--container-padding) 4rem;
+        }
+
+        .reader-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reader-close {
+            border: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-radius: var(--radius-full);
+            padding: 0.55rem 1rem;
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+        }
+
+        .reader-title {
+            font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+            line-height: 1.2;
+            margin: 0.6rem 0 0.8rem;
+        }
+
+        .reader-content p {
+            margin-bottom: 1.1rem;
+            color: var(--color-text-muted);
+            font-size: var(--fs-lg);
+        }
+
+        .reader-content h3,
+        .reader-content h4 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--color-primary);
+            line-height: 1.25;
+        }
+
+        .reader-content ul,
+        .reader-content ol {
+            margin: 0.2rem 0 1.2rem 1.2rem;
+        }
+
+        .reader-content li {
+            margin-bottom: 0.5rem;
+            color: var(--color-text-muted);
+        }
+
+        .reader-content pre {
+            background: rgba(27, 42, 74, 0.06);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .reader-content code {
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 0.93em;
+        }
+
+        .reader-content p code,
+        .reader-content li code {
+            background: rgba(27, 42, 74, 0.08);
+            border-radius: 4px;
+            padding: 0.08rem 0.28rem;
+        }
+
+        .reader-content a {
+            color: var(--color-accent);
+            text-decoration: underline;
+        }
+
+        .reader-content hr {
+            border: 0;
+            border-top: 1px solid var(--color-border);
+            margin: 1.4rem 0;
+        }
+
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: var(--fs-sm);
+        }
+
+        @media (max-width: 980px) {
+            .posts-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                justify-content: center;
+                padding: 0.8rem 0;
+            }
+
+            .posts-grid,
+            .share-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: var(--fs-base);
+            }
+
+            .reader-content p {
+                font-size: var(--fs-base);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Sagar Parmar</a>
+            <div class="nav-links">
+                <a href="index.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
+                <a href="#posts">Articles</a>
+                <a href="#share">Share Ideas</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="hero-eyebrow">Knowledge Hub</span>
+                <h1>Sharing ideas, practical WordPress learnings, and backend engineering insights.</h1>
+                <p>
+                    This blog space is designed to publish your thoughts, implementation notes, performance tips, and lessons from real production work.
+                </p>
+
+                <article id="featured-post-card" class="featured-post" role="button" tabindex="0" aria-label="Open featured blog post">
+                    <span class="featured-label">Featured post</span>
+                    <h2 id="featured-title"></h2>
+                    <p id="featured-summary"></p>
+                    <div class="post-meta">
+                        <span id="featured-category" class="pill"></span>
+                        <span id="featured-read-time" class="pill"></span>
+                        <span id="featured-date" class="pill"></span>
+                    </div>
+                    <div class="post-link" style="margin-top: 1rem; color: #ffb08d;">Read full article</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="posts" class="section">
+            <div class="container">
+                <h2 class="section-title">Recent ideas & articles</h2>
+                <p class="section-subtitle">Replace these samples with your actual posts as you publish new knowledge.</p>
+
+                <div id="posts-grid" class="posts-grid"></div>
+                <div class="load-more-wrap">
+                    <button id="load-more-btn" class="btn btn-primary" type="button">Load More Blogs</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="share" class="section">
+            <div class="container">
+                <div class="share-box">
+                    <h2 class="section-title">Draft your next blog idea</h2>
+                    <p class="section-subtitle">Use this section as your writing starter. Connect the form action later to your preferred CMS or backend endpoint.</p>
+
+                    <form id="blog-idea-form">
+                        <div class="share-grid">
+                            <div>
+                                <label for="post-title">Post title</label>
+                                <input id="post-title" type="text" placeholder="e.g., My approach to secure custom plugin development">
+                            </div>
+                            <div>
+                                <label for="post-category">Category</label>
+                                <select id="post-category">
+                                    <option>WordPress Development</option>
+                                    <option>WooCommerce</option>
+                                    <option>Performance</option>
+                                    <option>API Integration</option>
+                                    <option>Automation & AI</option>
+                                </select>
+                            </div>
+                            <div class="full-span">
+                                <label for="post-summary">Main idea</label>
+                                <textarea id="post-summary" placeholder="Write the core concept, key points, and who this article helps."></textarea>
+                            </div>
+                            <div class="full-span">
+                                <button type="submit" class="btn btn-primary">Save draft idea</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">© 2026 Sagar Parmar · Sharing practical knowledge through real-world engineering lessons.</div>
+    </footer>
+
+    <section id="blog-reader" class="blog-reader" aria-hidden="true">
+        <div class="blog-reader-inner">
+            <div class="reader-header">
+                <div>
+                    <span id="reader-category" class="pill"></span>
+                    <h2 id="reader-title" class="reader-title"></h2>
+                    <div class="post-meta">
+                        <span id="reader-read-time"></span>
+                        <span>•</span>
+                        <span id="reader-date"></span>
+                    </div>
+                </div>
+                <button id="close-reader-btn" type="button" class="reader-close">Close</button>
+            </div>
+            <div id="reader-content" class="reader-content"></div>
+        </div>
+    </section>
+
+    <script>
+        const blogPosts = [
+            {
+                id: 9,
+                title: "WordPress REST API Error: is_numeric() Expects Exactly 1 Argument, 3 Given – Causes and Fix",
+                category: "WordPress REST API",
+                summary: "Why validate_callback can fail with is_numeric() after PHP upgrades, and how to fix it safely for custom endpoints.",
+                readTime: "14 min read",
+                date: "Dec 2026",
+                featured: true,
+                contentHtml: `
+                    <p>When working with custom REST API endpoints in WordPress, you may encounter an unexpected PHP error while validating request parameters using <code>register_rest_route()</code>.</p>
+                    <p>One common example is:</p>
+                    <pre><code>Uncaught ArgumentCountError:
+is_numeric() expects exactly 1 argument, 3 given</code></pre>
+                    <p>Interestingly, the same code may have worked perfectly for years before suddenly starting to throw this error after a PHP upgrade.</p>
+                    <p>In this article, we'll explore why this happens, how WordPress handles REST API validation callbacks, and how to fix the issue correctly.</p>
+
+                    <h3>1. Understanding the Problem</h3>
+                    <p>Consider the following WordPress REST API implementation:</p>
+                    <pre><code>register_rest_route(
+    'custom-api/v1',
+    '/get-post/(?P&lt;id&gt;\\d+)',
+    array(
+        'methods'  =&gt; 'GET',
+        'callback' =&gt; 'get_post_data',
+        'args'     =&gt; array(
+            'id' =&gt; array(
+                'required'          =&gt; true,
+                'validate_callback' =&gt; 'is_numeric',
+            ),
+        ),
+    )
+);</code></pre>
+                    <p>Here, we are using PHP's built-in <code>is_numeric()</code> function directly as the <code>validate_callback</code>.</p>
+                    <p>The intention is simple: validate whether the supplied ID is numeric before processing the REST API request.</p>
+                    <p>However, when WordPress executes this validation, it may throw:</p>
+                    <pre><code>Uncaught ArgumentCountError:
+is_numeric() expects exactly 1 argument, 3 given</code></pre>
+                    <p>Why does this happen?</p>
+
+                    <h3>2. Understanding How WordPress Calls Validation Callbacks</h3>
+                    <p>The issue is related to how WordPress internally executes REST API validation callbacks.</p>
+                    <p>When validating a request parameter, WordPress passes three arguments to the registered callback:</p>
+                    <ol>
+                        <li><code>$param</code> – The parameter value being validated.</li>
+                        <li><code>$request</code> – The current <code>WP_REST_Request</code> object.</li>
+                        <li><code>$key</code> – The parameter name.</li>
+                    </ol>
+                    <p>Internally, WordPress invokes the callback using <code>call_user_func()</code>.</p>
+                    <p>Conceptually, the execution looks like this:</p>
+                    <pre><code>call_user_func(
+    $validate_callback,
+    $param,
+    $request,
+    $key
+);</code></pre>
+                    <p>This works correctly when the callback is a custom function designed to accept these three arguments.</p>
+                    <p>However, PHP's built-in <code>is_numeric()</code> function accepts only one argument:</p>
+                    <pre><code>is_numeric( $value );</code></pre>
+                    <p>As a result, passing <code>is_numeric</code> directly as the validation callback creates an argument-count mismatch.</p>
+
+                    <h3>3. Why Did This Work Before?</h3>
+                    <p>This is where PHP version compatibility becomes important.</p>
+                    <p>Before PHP 8.0, passing extra arguments to many internal PHP functions generally generated a warning rather than throwing a fatal argument-count exception.</p>
+                    <p>Starting with PHP 8.0, passing too many arguments to non-variadic internal functions can throw an <code>ArgumentCountError</code>.</p>
+                    <p>This means code that previously appeared to work may suddenly fail after upgrading the PHP environment.</p>
+                    <p>The underlying callback implementation may not have changed. Instead, the newer PHP version exposes an existing compatibility issue.</p>
+
+                    <h3>4. How to Fix the Issue</h3>
+                    <p>The recommended solution is to wrap the built-in PHP function inside an anonymous function (Closure).</p>
+                    <h4>Solution 1: Use an Anonymous Function (Recommended)</h4>
+                    <p>Replace:</p>
+                    <pre><code>'validate_callback' =&gt; 'is_numeric',</code></pre>
+                    <p>With:</p>
+                    <pre><code>'validate_callback' =&gt; function ( $param, $request, $key ) {
+    return is_numeric( $param );
+},</code></pre>
+                    <p>Now WordPress can pass all three arguments to the anonymous function, while only the parameter value is passed to <code>is_numeric()</code>.</p>
+
+                    <h4>Solution 2: Use a Custom Class Method</h4>
+                    <p>If you are working with an object-oriented WordPress plugin or theme, you can also define a custom validation method.</p>
+                    <pre><code>public function validate_numeric_id( $param, $request, $key ) {
+    return is_numeric( $param );
+}</code></pre>
+                    <p>Register the callback as follows:</p>
+                    <pre><code>'validate_callback' =&gt; array(
+    $this,
+    'validate_numeric_id'
+),</code></pre>
+                    <p>Both approaches resolve the argument-count mismatch.</p>
+
+                    <h3>5. Additional Consideration: Numeric Validation vs. Integer Validation</h3>
+                    <p>If you are validating WordPress post IDs, it is worth considering whether <code>is_numeric()</code> is the right validation function.</p>
+                    <p><code>is_numeric()</code> accepts both integers and decimal numbers.</p>
+                    <p>For example:</p>
+                    <pre><code>is_numeric( '123' );  // true
+is_numeric( '12.5' ); // true</code></pre>
+                    <p>If you only want to accept positive integer IDs, you can use:</p>
+                    <pre><code>'validate_callback' =&gt; function ( $param, $request, $key ) {
+    return ctype_digit( (string) $param );
+},</code></pre>
+                    <p>Also, remember that validating a numeric ID does not guarantee that the corresponding WordPress post exists. You may need additional validation depending on your endpoint requirements.</p>
+
+                    <h3>6. Key Takeaways</h3>
+                    <ul>
+                        <li>WordPress REST API validation callbacks receive three arguments.</li>
+                        <li>PHP built-in functions such as <code>is_numeric()</code> may accept only one argument.</li>
+                        <li>Passing such functions directly as callbacks can cause an <code>ArgumentCountError</code>.</li>
+                        <li>PHP 8.0 introduced stricter handling of excess arguments to internal functions.</li>
+                        <li>Wrapping built-in functions inside anonymous functions is a reliable solution.</li>
+                        <li>Always consider the expected data type when validating REST API parameters.</li>
+                    </ul>
+
+                    <h3>References</h3>
+                    <ol>
+                        <li><a href="https://core.trac.wordpress.org/ticket/34659" target="_blank" rel="noopener noreferrer">WordPress Core Trac Ticket #34659 – Whitelist for validation functions which only accept one argument</a></li>
+                        <li><a href="https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/" target="_blank" rel="noopener noreferrer">WordPress REST API Handbook – Adding Custom Endpoints</a></li>
+                        <li><a href="https://www.php.net/manual/en/migration80.incompatible.php" target="_blank" rel="noopener noreferrer">PHP 8.0 Migration Guide – Incompatible Changes</a></li>
+                    </ol>
+
+                    <hr>
+                    <p><strong>Conclusion</strong></p>
+                    <p>When developing custom WordPress REST API endpoints, always make sure your validation callbacks are compatible with the arguments passed by WordPress.</p>
+                    <p>A small change, such as wrapping a PHP built-in function inside an anonymous function, can prevent unexpected errors and improve compatibility across PHP versions.</p>
+                `
+            },
+            {
+                id: 1,
+                title: "How I plan scalable WordPress plugin architecture for long-term maintenance",
+                category: "Plugin Architecture",
+                summary: "A practical breakdown of folder structure, hook strategy, data modeling, and release patterns that keep complex plugins fast and maintainable as they grow.",
+                readTime: "12 min read",
+                date: "Dec 2026",
+                featured: false,
+                content: [
+                    "When plugin development starts fast, architecture usually becomes painful later. My first goal is always predictable structure, so every new feature has a natural place.",
+                    "I separate domain logic from WordPress hooks. Hooks only adapt requests and responses. Real business logic stays in service classes, making testing and refactoring easier.",
+                    "For data, I map what is settings-level, content-level, and transactional. This helps decide if options, post meta, or custom tables are the right storage layer.",
+                    "I also define release rules early: migration scripts, changelog discipline, and deprecation strategy. Those three practices remove a lot of future maintenance stress."
+                ]
+            },
+            {
+                id: 2,
+                title: "7 query optimization checks I run before pushing WooCommerce projects live",
+                category: "Performance",
+                summary: "My pre-launch checklist for reducing query bottlenecks and improving response times under traffic spikes.",
+                readTime: "8 min read",
+                date: "Nov 2026",
+                featured: false,
+                content: [
+                    "I start by profiling slow pages and mapping repeated queries. Product listing, filters, and checkout are usually the highest impact areas.",
+                    "Then I verify key indexes for custom reporting and subscription workflows. Missing indexes are often the main reason performance degrades under load.",
+                    "I also remove unnecessary autoloaded options and trim transient bloat. This protects both admin speed and frontend rendering consistency."
+                ]
+            },
+            {
+                id: 3,
+                title: "Reliable third-party API patterns in WordPress without blocking user flow",
+                category: "API Integration",
+                summary: "How to handle retries, queue sync jobs, and protect checkout experiences when external APIs are unstable.",
+                readTime: "10 min read",
+                date: "Oct 2026",
+                featured: false,
+                content: [
+                    "The main mistake in API integrations is putting every external call inside user-facing requests. That creates fragile checkout and form submissions.",
+                    "I prefer async queues for non-critical sync tasks and strict timeout budgets for critical calls. Retries happen in background jobs with clear failure logs.",
+                    "This pattern keeps user experience stable while still maintaining data consistency across platforms."
+                ]
+            },
+            {
+                id: 4,
+                title: "How AI tools improve my WordPress delivery speed without sacrificing code quality",
+                category: "Development Workflow",
+                summary: "A practical workflow for combining AI-assisted coding with manual code review and architecture decisions.",
+                readTime: "9 min read",
+                date: "Sep 2026",
+                featured: false,
+                content: [
+                    "AI tools are best when treated as accelerators, not architects. I keep design decisions human-led and use AI for implementation speed.",
+                    "Every generated block goes through style, security, and performance review before merge. This helps avoid hidden technical debt.",
+                    "The result is faster delivery with consistent engineering standards."
+                ]
+            },
+            {
+                id: 5,
+                title: "Building safer admin workflows with capability checks and nonce strategy",
+                category: "Security",
+                summary: "How to harden custom admin pages and AJAX endpoints against unauthorized actions.",
+                readTime: "7 min read",
+                date: "Aug 2026",
+                featured: false,
+                content: [
+                    "Most admin-level vulnerabilities come from missing capability checks or weak nonce handling. I enforce both at every write action.",
+                    "I also keep validation close to data entry points and maintain strict sanitization for request payloads.",
+                    "These steps significantly reduce risk in custom dashboards and internal tools."
+                ]
+            },
+            {
+                id: 6,
+                title: "Designing custom WooCommerce checkout flows for higher conversion",
+                category: "WooCommerce",
+                summary: "Patterns I use to simplify checkout interactions while preserving business logic and integrations.",
+                readTime: "11 min read",
+                date: "Jul 2026",
+                featured: false,
+                content: [
+                    "Checkout optimization starts by removing friction: fewer steps, clearer validation, and resilient payment fallbacks.",
+                    "I keep custom business rules modular so they don't break gateway compatibility or tax calculation layers.",
+                    "Small UX and architecture decisions at checkout can produce meaningful conversion gains."
+                ]
+            },
+            {
+                id: 7,
+                title: "A practical way to structure WordPress projects for multi-developer teams",
+                category: "Team Process",
+                summary: "Folder organization, naming conventions, and review habits that keep teams moving quickly.",
+                readTime: "6 min read",
+                date: "Jun 2026",
+                featured: false,
+                content: [
+                    "Consistency in file structure and naming helps teams navigate large codebases quickly and with fewer mistakes.",
+                    "I also recommend clear boundaries between theme logic, plugin logic, and integration modules.",
+                    "Combined with lightweight code review checklists, teams can keep velocity high without reducing quality."
+                ]
+            },
+            {
+                id: 8,
+                title: "Using scheduled workers in WordPress for stable background processing",
+                category: "Automation",
+                summary: "How I implement cron-driven workers for sync tasks, reporting, and cleanup operations.",
+                readTime: "9 min read",
+                date: "May 2026",
+                featured: false,
+                content: [
+                    "Scheduled workers are ideal for delayed or repeated tasks that should never block user interaction.",
+                    "I design workers to be idempotent and observable, with clear logging for success and retry scenarios.",
+                    "That approach keeps operations reliable as traffic and feature complexity increase."
+                ]
+            }
+        ];
+
+        const postsGrid = document.getElementById("posts-grid");
+        const featuredPostCard = document.getElementById("featured-post-card");
+        const loadMoreBtn = document.getElementById("load-more-btn");
+        const blogReader = document.getElementById("blog-reader");
+        const closeReaderBtn = document.getElementById("close-reader-btn");
+        const readerCategory = document.getElementById("reader-category");
+        const readerTitle = document.getElementById("reader-title");
+        const readerReadTime = document.getElementById("reader-read-time");
+        const readerDate = document.getElementById("reader-date");
+        const readerContent = document.getElementById("reader-content");
+
+        const featuredPost = blogPosts.find(post => post.featured) || blogPosts[0];
+        const listPosts = blogPosts.filter(post => post.id !== featuredPost.id);
+        const postsPerPage = 3;
+        let visibleCount = postsPerPage;
+
+        function setFeaturedPost() {
+            document.getElementById("featured-title").textContent = featuredPost.title;
+            document.getElementById("featured-summary").textContent = featuredPost.summary;
+            document.getElementById("featured-category").textContent = featuredPost.category;
+            document.getElementById("featured-read-time").textContent = featuredPost.readTime;
+            document.getElementById("featured-date").textContent = featuredPost.date;
+        }
+
+        function renderPostCards() {
+            postsGrid.innerHTML = "";
+            const visiblePosts = listPosts.slice(0, visibleCount);
+
+            visiblePosts.forEach(post => {
+                const card = document.createElement("article");
+                card.className = "post-card";
+                card.setAttribute("role", "button");
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("aria-label", "Open blog " + post.title);
+
+                card.innerHTML = `
+                    <span class="pill">${post.category}</span>
+                    <h3>${post.title}</h3>
+                    <p>${post.summary}</p>
+                    <div class="post-meta">
+                        <span>${post.readTime}</span>
+                        <span>•</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <div class="post-link">Read full article</div>
+                `;
+
+                card.addEventListener("click", function () {
+                    openBlogReader(post);
+                });
+
+                card.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openBlogReader(post);
+                    }
+                });
+
+                postsGrid.appendChild(card);
+            });
+
+            loadMoreBtn.style.display = visibleCount < listPosts.length ? "inline-flex" : "none";
+        }
+
+        function openBlogReader(post) {
+            readerCategory.textContent = post.category;
+            readerTitle.textContent = post.title;
+            readerReadTime.textContent = post.readTime;
+            readerDate.textContent = post.date;
+            if (post.contentHtml) {
+                readerContent.innerHTML = post.contentHtml;
+            } else {
+                readerContent.innerHTML = post.content.map(function (paragraph) {
+                    return "<p>" + paragraph + "</p>";
+                }).join("");
+            }
+
+            blogReader.classList.add("active");
+            blogReader.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeBlogReader() {
+            blogReader.classList.remove("active");
+            blogReader.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        loadMoreBtn.addEventListener("click", function () {
+            visibleCount += postsPerPage;
+            renderPostCards();
+        });
+
+        closeReaderBtn.addEventListener("click", closeBlogReader);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && blogReader.classList.contains("active")) {
+                closeBlogReader();
+            }
+        });
+
+        document.getElementById("blog-idea-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+        });
+
+        setFeaturedPost();
+        featuredPostCard.addEventListener("click", function () {
+            openBlogReader(featuredPost);
+        });
+        featuredPostCard.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openBlogReader(featuredPost);
+            }
+        });
+        renderPostCards();
+    </script>
+</body>
+</html>
